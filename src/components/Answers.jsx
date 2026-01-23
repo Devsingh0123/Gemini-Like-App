@@ -2,6 +2,8 @@ import React from "react";
 
 const Answers = ({ ans }) => {
   function getType(text) {
+    if (text.startsWith("```")) return "code";
+
     if (text.startsWith("###") || text.includes("###")) return "section";
     if (text.startsWith("**Pro-tip")) return "protip";
     if (/^".*"\*?$/.test(text)) return "bullet";
@@ -16,6 +18,9 @@ const Answers = ({ ans }) => {
   }
 
   function cleanText(text) {
+    if (text.startsWith("```")) {
+      return text.replace(/```[a-zA-Z]*\n?/, "").replace(/```$/, "");
+    }
     return text
       .replace(/^###\s*/, "")
       .replace(/^\*\*|\*\*$/g, "")
@@ -52,6 +57,12 @@ const Answers = ({ ans }) => {
         <div className="bg-blue-50 border-l-4 border-blue-500 p-3 mt-3 rounded">
           <p className="text-sm text-blue-800 font-medium">💡 {text}</p>
         </div>
+      )}
+
+      {type === "code" && (
+        <pre className="bg-gray-900 text-green-300 text-sm p-4 rounded-lg overflow-x-auto my-3">
+          <code className="whitespace-pre">{text}</code>
+        </pre>
       )}
     </div>
   );

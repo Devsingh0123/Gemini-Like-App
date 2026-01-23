@@ -68,16 +68,16 @@ const Home = () => {
   };
 
   return (
-    <div className="flex h-screen bg-[#212121] text-white">
+    <div className="flex h-screen bg-[#F0F4F8] ">
       {/* Sidebar */}
       <div
         className={`${
           sidebarOpen ? "w-[260px]" : "w-0"
-        } bg-[#171717] flex flex-col transition-all duration-300 overflow-hidden`}
+        } bg-[#E9EEF6] flex flex-col transition-all duration-300 overflow-hidden`}
       >
         {/* New Chat Button */}
         <div className="p-2">
-          <button className="flex items-center gap-2 w-full p-3 rounded-lg hover:bg-[#2f2f2f] transition-colors text-sm">
+          <button className="flex items-center gap-2 w-full p-3 rounded-lg hover:bg-[#DCE1E9] transition-colors text-sm">
             <Plus className="w-4 h-4" />
             <span>New chat</span>
           </button>
@@ -90,8 +90,8 @@ const Home = () => {
         </div>
 
         {/* User Profile Section */}
-        <div className="border-t border-[#2f2f2f] p-2">
-          <div className="flex items-center gap-2 p-3 rounded-lg hover:bg-[#2f2f2f] cursor-pointer">
+        <div className="border-t border-[##DCE1E9] p-2">
+          <div className="flex items-center gap-2 p-3 rounded-lg hover:bg-[#DCE1E9] cursor-pointer">
             <div className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
               <User className="w-4 h-4" />
             </div>
@@ -104,10 +104,10 @@ const Home = () => {
       {/* Main Chat Area */}
       <div className="flex-1 flex flex-col relative">
         {/* Header */}
-        <div className="flex items-center gap-2 p-2 border-b border-[#2f2f2f]">
+        <div className="flex items-center gap-2 p-2 border-b border-[#DCE1E9]">
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="p-2 hover:bg-[#2f2f2f] rounded-lg transition-colors"
+            className="p-2 hover:bg-[#DCE1E9] rounded-lg transition-colors"
           >
             {sidebarOpen ? (
               <X className="w-5 h-5" />
@@ -129,20 +129,20 @@ const Home = () => {
         </div>
 
         {/* Input Area */}
-        <div className="p-4 bg-[#212121]">
+        <div className="p-4 bg-[#F0F4F8]">
           <div className="max-w-3xl mx-auto">
-            <div className="relative flex items-end bg-[#2f2f2f] rounded-2xl border border-[#424242] focus-within:border-[#565656]">
+            <div className="relative flex items-end bg-[#FFFFFF] rounded-2xl border border-[#424242] focus-within:border-[#565656]">
               <textarea
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Message Gemini"
                 rows={1}
-                className="flex-1 bg-transparent text-white placeholder-[#8e8e8e] resize-none p-4 pr-12 text-sm outline-none max-h-[200px] overflow-y-auto"
+                className="flex-1 bg-transparent resize-none p-4 pr-12 text-sm outline-none max-h-[200px] overflow-y-auto"
                 style={{ minHeight: "52px" }}
               />
               <button
                 onClick={handleSend}
-                className="absolute right-2 bottom-2 p-2 rounded-lg transition-colors hover:bg-white hover:text-blackbg-gray-200 bg-[#424242] text-[#8e8e8e] cursor-pointer"
+                className="absolute right-2 bottom-2 p-2 rounded-lg transition-colors bg-white hover:bg-gray-600 text-[#8e8e8e] cursor-pointer"
               >
                 <Send className="w-4 h-4" />
               </button>
