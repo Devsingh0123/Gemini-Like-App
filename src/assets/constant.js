@@ -1,0 +1,1 @@
+export const api = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=AIzaSyD1FG7iNlAXWIaoHdKZctnN1pFU3NSG4iQ"

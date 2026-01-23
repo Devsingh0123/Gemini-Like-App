@@ -12,14 +12,59 @@ import {
   Trash2,
   User,
 } from "lucide-react";
+import { api } from "../assets/constant";
+import { GoogleGenAI } from "@google/genai";
+import Answers from "./Answers";
 
 const Home = () => {
   const [inputValue, setInputValue] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [result, setResult] = useState([]);
+  const ai = new GoogleGenAI({
+    apiKey: "AIzaSyBDd9kODKM1YucDNhid8WqJcxFnpKtMFYo",
+  });
 
-  const handleSend = () => {
-    setMessages(messages);
-    setInputValue("");
+  let payload = {
+    contents: [
+      {
+        parts: [
+          {
+            text: "Explain how AI works",
+          },
+        ],
+      },
+    ],
+  };
+  const handleSend = async () => {
+    try {
+      // console.log(inputValue);
+
+      // const response = await fetch(api,{
+      //   method : "POST",
+      //   body:JSON.stringify(payload)
+
+      // })
+      // let res = await response.json()
+      // console.log(res);
+
+      const response = await ai.models.generateContent({
+        model: "gemini-3-flash-preview",
+        contents: inputValue,
+      });
+
+      let data = response.candidates[0].content.parts[0].text
+        .split("* ")
+        .map((item) => item.trim());
+      // console.log(data);
+      setResult(data);
+    } catch (error) {
+      console.log(error);
+      if (error.status) {
+        setResult(error.message);
+      } else {
+        setResult(" Something went wrong");
+      }
+    }
   };
 
   return (
@@ -76,7 +121,10 @@ const Home = () => {
         {/* Messages Container */}
         <div className="flex-1 overflow-y-auto">
           <div className="max-w-3xl mx-auto py-4">
-            yessssssssssssssssssssssssssssssssssssssss
+            {/* {result} */}
+            {result && result.map((res, i) => (
+              <Answers ans={res} key={i} />
+            ))}
           </div>
         </div>
 
@@ -87,7 +135,6 @@ const Home = () => {
               <textarea
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                onKeyDown={handleSend}
                 placeholder="Message Gemini"
                 rows={1}
                 className="flex-1 bg-transparent text-white placeholder-[#8e8e8e] resize-none p-4 pr-12 text-sm outline-none max-h-[200px] overflow-y-auto"
