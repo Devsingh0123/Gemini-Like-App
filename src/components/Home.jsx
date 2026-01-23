@@ -20,22 +20,26 @@ const Home = () => {
   const [inputValue, setInputValue] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [result, setResult] = useState([]);
+  const [loader, setLoader] = useState(false);
+  const [error, setError] = useState("");
+
   const ai = new GoogleGenAI({
-    apiKey: "AIzaSyBDd9kODKM1YucDNhid8WqJcxFnpKtMFYo",
+    apiKey: "AIzaSyBFuTnAW8f0SMkTEEoH-hv2pPB2SUm-aL0",
   });
 
-  let payload = {
-    contents: [
-      {
-        parts: [
-          {
-            text: "Explain how AI works",
-          },
-        ],
-      },
-    ],
-  };
+  // let payload = {
+  //   contents: [
+  //     {
+  //       parts: [
+  //         {
+  //           text: "Explain how AI works",
+  //         },
+  //       ],
+  //     },
+  //   ],
+  // };
   const handleSend = async () => {
+    setLoader(true);
     try {
       // console.log(inputValue);
 
@@ -52,18 +56,18 @@ const Home = () => {
         contents: inputValue,
       });
 
-      let data = response.candidates[0].content.parts[0].text
-        .split("* ")
-        .map((item) => item.trim());
+      const text = response?.candidates?.[0]?.content?.parts?.[0]?.text;
       // console.log(data);
-      setResult(data);
+      if (!text) throw new Error("Empty response from AI");
+
+      setResult((prev) => [...prev, text]);
+      setLoader(false);
     } catch (error) {
-      console.log(error);
-      if (error.status) {
-        setResult(error.message);
-      } else {
-        setResult(" Something went wrong");
-      }
+      const message =
+        error?.error?.message || "API error. Please try again later.";
+
+      setError(message);
+      setLoader(false);
     }
   };
 
@@ -121,10 +125,26 @@ const Home = () => {
         {/* Messages Container */}
         <div className="flex-1 overflow-y-auto">
           <div className="max-w-3xl mx-auto py-4">
+            {error && (
+              <div className="mt-4 rounded-md border border-red-300 bg-red-50 p-3">
+                <p className="text-sm text-red-700 font-medium">⚠️ {error}</p>
+              </div>
+            )}
+
             {/* {result} */}
-            {result && result.map((res, i) => (
-              <Answers ans={res} key={i} />
-            ))}
+            {result && result.map((res, i) => <Answers ans={res} key={i} />)}
+
+            {loader && (
+    <div className="mt-4 flex items-start gap-2">
+      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white text-xs">
+        AI
+      </div>
+
+      <div className="bg-gray-100 rounded-xl px-4 py-2 text-sm text-gray-700 animate-pulse">
+        Thinking…
+      </div>
+    </div>
+  )}
           </div>
         </div>
 
