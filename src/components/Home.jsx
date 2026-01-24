@@ -1,18 +1,7 @@
 import React from "react";
 
 import { useState } from "react";
-import {
-  Send,
-  Plus,
-  MessageSquare,
-  Menu,
-  X,
-  MoreHorizontal,
-  Pencil,
-  Trash2,
-  User,
-} from "lucide-react";
-import { api } from "../assets/constant";
+import { Send, Plus, Menu, X, MoreHorizontal, User } from "lucide-react";
 import { GoogleGenAI } from "@google/genai";
 import Answers from "./Answers";
 
@@ -24,7 +13,7 @@ const Home = () => {
   const [error, setError] = useState("");
 
   const ai = new GoogleGenAI({
-    apiKey: "AIzaSyBFuTnAW8f0SMkTEEoH-hv2pPB2SUm-aL0",
+    apiKey: import.meta.env.VITE_API_KEY,
   });
 
   // let payload = {
@@ -43,7 +32,7 @@ const Home = () => {
     try {
       // console.log(inputValue);
 
-      // const response = await fetch(api,{
+      // const response = await fetch(import.meta.env.VITE_API,{
       //   method : "POST",
       //   body:JSON.stringify(payload)
 
@@ -135,16 +124,16 @@ const Home = () => {
             {result && result.map((res, i) => <Answers ans={res} key={i} />)}
 
             {loader && (
-    <div className="mt-4 flex items-start gap-2">
-      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white text-xs">
-        AI
-      </div>
+              <div className="mt-4 flex items-start gap-2">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white text-xs">
+                  AI
+                </div>
 
-      <div className="bg-gray-100 rounded-xl px-4 py-2 text-sm text-gray-700 animate-pulse">
-        Thinking…
-      </div>
-    </div>
-  )}
+                <div className="bg-gray-100 rounded-xl px-4 py-2 text-sm text-gray-700 animate-pulse">
+                  Thinking…
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
